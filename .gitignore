@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+**/.venv/
+
+# Local data
+data/
+datasets/
+stl10_binary-001/
+*.bin
+*.tar.gz
+*.zip
+
+# Model checkpoints and generated training artifacts
+*.pt
+*.pth
+*.pth.tar
+checkpoints/
+models/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
