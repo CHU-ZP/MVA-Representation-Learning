@@ -1,34 +1,130 @@
 # Representation Learning Assignments
 
-This repository contains a set of Jupyter notebook assignments for a representation learning course. The notebooks are organized by practical session and keep the original notebook-first workflow: explanations, code, experiments, and written answers live together.
+This repository contains a notebook-first collection of representation learning assignments. Each assignment keeps the experimental narrative in a Jupyter notebook, while reusable model definitions, training loops, evaluation utilities, and visualization helpers are factored into a small Python module in the same folder.
 
-## Contents
+The goal is to keep the work easy to read as course material while still making the implementation structure clean enough for reuse and review.
 
-| Folder | Topic | Main notebook | Helper module |
+## Repository Structure
+
+| Folder | Assignment Goal | Main Notebook | Helper Module |
 | --- | --- | --- | --- |
-| `pytorch_intro_adversarial` | PyTorch introduction and adversarial examples | `IntroPytorch.ipynb`, `AdversarialExamples.ipynb` | `adversarial_utils.py` |
-| `domain_adaptation` | Domain adaptation with MNIST, USPS, and SVHN | `DomainAdaptation.ipynb` | `domain_adaptation_utils.py` |
-| `rotation_prediction` | Self-supervised rotation prediction on STL-10 | `RotationPrediction.ipynb` | `rotation_utils.py` |
-| `contrastive_learning` | Contrastive learning and SimCLR-style pretraining | `ContrastiveLearning.ipynb` | `contrastive_utils.py` |
-| `vision_transformer` | Vision Transformer implementation | `VisionTransformer.ipynb` | `vit_utils.py` |
-| `masked_autoencoder` | Masked Autoencoder pretraining with ViT | `MaskedAutoencoder.ipynb` | `mae_utils.py` |
-| `medmnist_interpretability` | MedMNIST classification and interpretability | `MedMNISTInterpretability.ipynb` | `medmnist_utils.py` |
+| `pytorch_intro_adversarial` | Learn PyTorch basics and study adversarial examples on MNIST | `IntroPytorch.ipynb`, `AdversarialExamples.ipynb` | `adversarial_utils.py` |
+| `domain_adaptation` | Analyze and reduce domain shift between digit datasets | `DomainAdaptation.ipynb` | `domain_adaptation_utils.py` |
+| `rotation_prediction` | Learn image representations through self-supervised rotation prediction | `RotationPrediction.ipynb` | `rotation_utils.py` |
+| `contrastive_learning` | Train and evaluate SimCLR-style contrastive representations | `ContrastiveLearning.ipynb` | `contrastive_utils.py` |
+| `vision_transformer` | Implement a Vision Transformer from core building blocks | `VisionTransformer.ipynb` | `vit_utils.py` |
+| `masked_autoencoder` | Pretrain a ViT encoder with masked image reconstruction | `MaskedAutoencoder.ipynb` | `mae_utils.py` |
+| `medmnist_interpretability` | Train medical image classifiers and interpret their predictions | `MedMNISTInterpretability.ipynb` | `medmnist_utils.py` |
 
-## Repository Layout
+## Assignment Overview
 
-Each assignment keeps a notebook-first workflow, with reusable model and training code factored into a small helper module in the same folder. For example, `vision_transformer/VisionTransformer.ipynb` imports the ViT components from `vision_transformer/vit_utils.py`, and `masked_autoencoder/MaskedAutoencoder.ipynb` imports the MAE components from `masked_autoencoder/mae_utils.py`.
+### PyTorch and Adversarial Examples
 
-`medmnist_interpretability` also includes `medmnist_assignment.py`, a script-style experiment runner used by the MedMNIST notebook for the larger interpretability experiments.
+**Objective.** Build a basic PyTorch workflow for MNIST classification, then study how small input perturbations can change a neural network's prediction.
 
-Large local assets are intentionally not committed:
+**Core ideas.**
 
-- STL-10 binary files
-- downloaded datasets
-- virtual environments
-- model checkpoints
-- generated caches
+- Fully connected neural networks for image classification
+- Cross-entropy training and model selection
+- Targeted adversarial optimization with constrained perturbations
+- Fast Gradient Sign Method (FGSM)
+- Transferability of adversarial examples across architectures
 
-The small result summary and selected MedMNIST figures are kept under `medmnist_interpretability/outputs/`.
+**Implementation.** The notebook contains the experiment flow, while `adversarial_utils.py` defines the fully connected network, training/evaluation functions, adversarial attack helpers, and plotting utilities.
+
+### Domain Adaptation
+
+**Objective.** Compare MNIST, USPS, and SVHN as source and target domains, then test whether a linear domain adaptation method can reduce the gap.
+
+**Core ideas.**
+
+- Domain shift and covariate shift
+- UMAP and t-SNE visualization of dataset geometry
+- Principal component subspaces
+- Subspace Alignment (SA)
+- Source-only baselines versus adapted target performance
+- Negative transfer when domains are too different
+
+**Implementation.** `domain_adaptation_utils.py` contains the Subspace Alignment routine and baseline evaluation utilities. The notebook focuses on dataset preparation, visualization, experiments, and interpretation.
+
+### Self-Supervised Rotation Prediction
+
+**Objective.** Learn visual features by predicting geometric transformations, then evaluate the learned representation on STL-10 classification.
+
+**Core ideas.**
+
+- Self-supervised pretext tasks
+- Rotation prediction with labels `{0, 90, 180, 270}`
+- AlexNet-style backbone
+- Feature extraction and downstream classification
+- Top-k accuracy for evaluating representation quality
+
+**Implementation.** `rotation_utils.py` contains the model, preprocessing, accuracy, training, testing, and visualization functions. The notebook keeps the data loading, hyperparameters, and experimental discussion.
+
+### Contrastive Learning
+
+**Objective.** Train representations using SimCLR-style contrastive learning and evaluate them with a linear probe.
+
+**Core ideas.**
+
+- Two-view data augmentation
+- Projection head versus representation backbone
+- InfoNCE contrastive objective
+- Linear probing with frozen features
+- Comparison with ImageNet-pretrained representations
+
+**Implementation.** `contrastive_utils.py` defines the contrastive transformations, SimCLR training class, feature extraction routine, and visualization helper. The notebook runs the pretraining and linear evaluation pipeline.
+
+### Vision Transformer
+
+**Objective.** Implement a Vision Transformer from low-level components and train it on CIFAR-10.
+
+**Core ideas.**
+
+- Patch embedding
+- Positional embeddings and class token
+- Multi-head self-attention
+- Transformer encoder blocks
+- MLP classification head
+- Attention visualization
+
+**Implementation.** `vit_utils.py` contains the ViT components: patch embedding, feed-forward block, attention block, transformer stack, full ViT model, metrics, and attention visualization.
+
+### Masked Autoencoder
+
+**Objective.** Pretrain a Vision Transformer encoder by reconstructing masked image patches, then transfer the encoder to CIFAR-10 classification.
+
+**Core ideas.**
+
+- Masked image modeling
+- Patch shuffling and restoration indices
+- Encoder-decoder reconstruction
+- Self-supervised pretraining
+- Fine-tuning versus linear probing
+
+**Implementation.** `mae_utils.py` contains the MAE encoder, decoder, full MAE model, ViT classifier wrapper, patch shuffle logic, indexing utilities, and prediction metrics.
+
+### MedMNIST Interpretability
+
+**Objective.** Train classifiers on MedMNIST datasets and inspect their predictions with attribution and CAM-based interpretability methods.
+
+**Core ideas.**
+
+- Medical image classification
+- Baseline CNN versus adaptive CNN and ResNet18
+- Handling binary and multiclass MedMNIST tasks
+- Integrated Gradients
+- Grad-CAM
+- Accuracy and macro-F1 comparison across datasets/models
+
+**Implementation.** `medmnist_utils.py` contains notebook-facing model, data, training, evaluation, and attribution helpers. `medmnist_assignment.py` is a script-style experiment runner for larger reproducible MedMNIST experiments. Selected result summaries and figures are stored under `medmnist_interpretability/outputs/`.
+
+## Design Notes
+
+- The notebooks are the primary interface for reading the assignments.
+- Helper modules keep complex functions out of the notebook main line.
+- Large files are intentionally excluded from version control.
+- Notebooks were cleaned before publication: execution counts, embedded outputs, local paths, and personal metadata were removed.
 
 ## Setup
 
@@ -42,6 +138,14 @@ pip install -r requirements.txt
 
 Some notebooks download datasets through `torchvision`, `medmnist`, or helper download commands. Put manually downloaded datasets under a local `data/` directory when needed.
 
-## Notes
+## Data and Artifacts
 
-The notebooks have been cleaned for public sharing: execution metadata, embedded outputs, local paths, and personal identifiers were removed. Re-run notebooks locally to regenerate outputs.
+The following assets are not committed:
+
+- Raw datasets such as STL-10 binary files
+- Downloaded dataset folders
+- Virtual environments
+- Model checkpoints
+- Generated caches
+
+Small summaries and selected figures are kept when they help document results without making the repository heavy.
